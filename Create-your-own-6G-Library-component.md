@@ -17,7 +17,7 @@ The TN_DEPLOY pipeline first writes its parameters and the component's inputs as
 ### 3. Ansible playbook
 Ansible executes the playbook `{component_type}/code/component_playbook.yaml` which will load the necessary inputs, deploy the component (using terraform or Helm Charts), and generate a list of outputs.
 A Trial Network uses terraform as a way to achieve Infrastructure as Code (IaC), and as such, component's manifests along with the .tfstate file are uploaded to the chosen S3 storage backend (currently only MinIO).
-The steps on how to structure a `component_playbook.yaml` will be provided further on this guide.
+The steps on how to structure a `component_playbook.yaml` are described in the [Playbook Development Guide](https://github.com/6G-SANDBOX/6G-Library/wiki/Playbook-Development-Guide)
 
 ### 4. TNLCM Callback
 
@@ -25,7 +25,7 @@ As the last step of the Ansible playbook, a final callback to the TNLCM is sent 
 The outputs expected by the TNLCM are described at `{component_type}/.tnlcm/public.yaml`
 
 ## EXTRA
-Expanding step 3 and prior to the "playbook development guide", it must be noted that there are multiple sources of variables available for a playbook.
+Expanding step 3 and prior to the [Playbook Development Guide](https://github.com/6G-SANDBOX/6G-Library/wiki/Playbook-Development-Guide), it must be noted that there are multiple sources of variables available for a playbook.
 
 The first and most important one is with the [`.global/cac/load_variables.yaml`](https://github.com/6G-SANDBOX/6G-Library/blob/ansible-vault/.global/cac/load_variables.yaml) task file, which loads the following variable files in order, overwriting the previous ones:
 - **`6G-Sandbox-Sites/{{ deployment_site }}/core.yaml"`**: Variables unique to each site loaded from repository [6G-Sandbox-Sites](https://github.com/6G-SANDBOX/6G-Sandbox-Sites)

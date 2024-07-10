@@ -16,6 +16,7 @@ The TN_DEPLOY pipeline first writes its parameters and the component's inputs as
 
 ### 3. Ansible playbook
 Ansible executes the playbook `{component_type}/code/component_playbook.yaml` which will load the necessary inputs, deploy the component (using terraform or Helm Charts), and generate a list of outputs.
+A Trial Network uses terraform as a way to achieve Infrastructure as Code (IaC), and as such, component's manifests along with the .tfstate file are uploaded to the chosen S3 storage backend (currently only MinIO).
 The steps on how to structure a `component_playbook.yaml` will be provided further on this guide.
 
 ### 4. TNLCM Callback
@@ -34,5 +35,5 @@ The first and most important one is with the [`.global/cac/load_variables.yaml`]
 
 Environment variables aren't a reliable source of information, but some of them can also be used inside pipelines. Useful environment variables include the instanced Jenkins credentials (as seen in the environment field in [TN_DEPLOY](https://github.com/6G-SANDBOX/6G-Library/blob/main/.global/pac/TN_DEPLOY.groovy). The WORKSPACE does not need to be referenced as an environmental variable, as is passed as an argument when the playbook is launched.
 
-
-
+However, to address the problem of variable dependencies between components, we can use another source of variables: **terraform outputs**.
+In the same way we generate a list of outputs for the TNLCM callback, we can also write them as as terraform outputs and apply them to be available from any deployment. 

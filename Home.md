@@ -7,4 +7,4 @@ Every directory represents an available component in the 6G Sandbox project, exc
 - `json_templates/`: JSON templates to perform a callback to the TNLCM after each deployment
 - `pac/`: The Jenkinsfiles defining the pipelines available from the Jenkins
 
-Learn how to develop your own 6G Sandbox components in the Component Development How-To guide
+Learn how to develop your own 6G Sandbox components in the [Create-your-own-6G-Library-component](https://github.com/6G-SANDBOX/6G-Library/wiki/Create-your-own-6G-Library-component) guide.

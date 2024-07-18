@@ -43,4 +43,69 @@ The first and most important one is the [`.global/cac/load_variables.yaml`](http
 Environment variables aren't a reliable source of information, but some of them can also be used inside pipelines. Useful environment variables include the instanced Jenkins credentials (as seen in the environment field in [TN_DEPLOY](https://github.com/6G-SANDBOX/6G-Library/blob/main/.global/pac/TN_DEPLOY.groovy). The WORKSPACE does not need to be referenced as an environmental variable, as is passed as an argument when the playbook is launched.
 
 However, to address the problem of variable dependencies between components, we can use another source of variables: **terraform outputs**.
-In the same way we generate a list of outputs for the TNLCM callback, we can also write them as as terraform outputs and apply them to be available from any deployment. 
+In the same way we generate a list of outputs for the TNLCM callback, we can also write them as as terraform outputs and apply them to be available from any deployment.
+E.g. these are the outputs of an end2end demo as gathered by step `Retrieve terraform outputs` (command `terraform output --json | jq 'with_entries(.value |= .value)`)
+```json
+{
+  "oneKE-k8s-id": "247",
+  "oneKE-k8s-node_ids": "{'vnf_0': '1534', 'master_0': '1535', 'worker_0': '1536', 'storage_0': '1537', 'storage_1': '1538', 'storage_2': '1539'}",
+  "oneKE-k8s-node_ips": "{'vnf_0': '192.168.199.2', 'master_0': '10.10.10.2', 'worker_0': '10.10.10.3', 'storage_0': '10.10.10.4', 'storage_1': '10.10.10.5', 'storage_2': '10.10.10.6'}",
+  "oneKE-k8s-roles": [
+    {
+      "cardinality": 1,
+      "name": "vnf",
+      "nodes": [
+        1534
+      ],
+      "state": 2
+    },
+    {
+      "cardinality": 1,
+      "name": "master",
+      "nodes": [
+        1535
+      ],
+      "state": 2
+    },
+    {
+      "cardinality": 1,
+      "name": "worker",
+      "nodes": [
+        1536
+      ],
+      "state": 2
+    },
+    {
+      "cardinality": 3,
+      "name": "storage",
+      "nodes": [
+        1537,
+        1538,
+        1539
+      ],
+      "state": 2
+    }
+  ],
+  "open5gs-core-metadata": "{'oneKE': 'oneKE-k8s', 'proxy': '192.168.199.2', 'mcc': '001', 'mnc': '01', 'msin': '0000000001', 'key': '465B5CE8B199B49FAA5F0A2EE238A6BC', 'opc': 'E8ED289DEBA952E4283B54E88E6183CA', 'apn': 'internet', 'tac': '200', 's_nssai_sst': '1', 's_nssai_sd': '1', 'amf_ip': '10.10.10.200', 'upf_ip': '10.10.10.200'}",
+  "tn_bastion-id": "1533",
+  "tn_bastion-ips": {
+    "0": "10.11.28.148",
+    "489": "192.168.199.1"
+  },
+  "tn_ssh_public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII8QSQdOy3LAS7EG1F19eiOtjGVO6+I7NY+94JrMfIaw tnuser@e2enueva",
+  "tn_vxlan-id": "489",
+  "ueransim-gnb-gnb_metadata": "{'proxy': '192.168.199.2', 'amf_address': '10.10.10.200', 'mcc': '001', 'mnc': '01', 'msin': '0000000001', 'key': '465B5CE8B199B49FAA5F0A2EE238A6BC', 'opc': 'E8ED289DEBA952E4283B54E88E6183CA', 'apn': 'internet', 'tac': '200', 'sst': '1', 'sd': '1', 'gnb_address': '192.168.199.3'}",
+  "ueransim-gnb-id": "1540",
+  "ueransim-gnb-ips": {
+    "489": "192.168.199.3"
+  },
+  "ueransim-gnb-run_gnb": "YES",
+  "ueransim-ue-id": "1541",
+  "ueransim-ue-ips": {
+    "489": "192.168.199.4"
+  },
+  "ueransim-ue-run_ue": "YES",
+  "ueransim-ue-ue_metadata": "{'supi': 'imsi-001010000000001', 'mcc': '001', 'mnc': '01', 'key': '465B5CE8B199B49FAA5F0A2EE238A6BC', 'opc': 'E8ED289DEBA952E4283B54E88E6183CA', 'gnbSearchList': '192.168.199.3', 'apn': 'internet', 'sst': '1', 'sd': '1'}",
+  "vnet-private_oneKE-id": "490"
+}
+```
